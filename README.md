@@ -1,36 +1,164 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tasty Journal — Recipe Blog
+
+A responsive recipe blog built with **Next.js, React, TypeScript, and Tailwind CSS**.
+
+Tasty Journal allows users to explore recipes, browse categories, search and filter recipes, and view detailed cooking instructions.
+
+## Features
+
+- **Homepage** — introduction and featured recipe content.
+- **Recipe Catalog** — browse all available recipes.
+- **Recipe Details** — individual pages with descriptions, ingredients, and cooking instructions.
+- **Search** — find recipes by title, description, and ingredients.
+- **Filtering** — filter recipes by category and difficulty.
+- **Sorting** — sort recipes by cooking time and name.
+- **Categories** — browse recipes grouped by category.
+- **About Page** — information about the project.
+- **Contact Page** — contact form with client-side and server-side validation.
+- **Responsive Design** — layouts adapted for desktop, tablet, and mobile devices.
+- **Loading States** — loading skeletons for selected routes.
+- **Error Handling** — custom error and not-found pages.
+- **SEO** — page metadata and dynamic metadata for recipe pages.
+
+## Tech Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Next.js 16 | React framework and routing |
+| React 19 | UI library |
+| TypeScript | Static typing |
+| Tailwind CSS 4 | Styling |
+| ESLint | Code quality and linting |
+| npm | Package management |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+Make sure you have installed:
+
+- [Node.js](https://nodejs.org/) 20.9 or later
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/user59779/next-recipe-blog.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd next-recipe-blog
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Open the application
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Visit:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+http://localhost:3000
+```
 
-## Learn More
+The development server supports hot reloading, so changes to the source code are reflected in the browser automatically.
 
-To learn more about Next.js, take a look at the following resources:
+## Available Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build |
+| `npm run start` | Starts the production server |
+| `npm run lint` | Runs ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To test the production build locally:
 
-## Deploy on Vercel
+```bash
+npm run build
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Then open `http://localhost:3000`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── (main)/
+│   │   ├── about/
+│   │   ├── categories/
+│   │   │   └── [slug]/
+│   │   ├── contact/
+│   │   ├── recipes/
+│   │   │   └── [slug]/
+│   │   ├── error.tsx
+│   │   ├── loading.tsx
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── actions/
+│   │   └── contact.ts
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── not-found.tsx
+│   └── global-error.tsx
+├── components/
+│   ├── contact/
+│   ├── layout/
+│   └── recipes/
+├── data/
+│   ├── categories.ts
+│   └── recipes.ts
+└── types/
+    ├── category.ts
+    └── recipe.ts
+```
+
+## Application Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Homepage |
+| `/recipes` | Recipe catalog with search, filters, and sorting |
+| `/recipes/[slug]` | Individual recipe page |
+| `/categories` | Recipe categories |
+| `/categories/[slug]` | Recipes belonging to a category |
+| `/about` | About page |
+| `/contact` | Contact form |
+
+## Implementation Notes
+
+- Uses the Next.js App Router.
+- Uses dynamic routes for recipes and categories.
+- Uses URL search parameters to manage recipe search, filtering, and sorting.
+- Uses `generateStaticParams` for predefined recipe pages.
+- Uses Next.js metadata APIs for page metadata.
+- Uses Server Actions and `useActionState` for contact form handling.
+- Uses reusable React components and TypeScript types.
+
+### Contact Form
+
+The contact form currently demonstrates form handling and validation. It does not send real emails or persist submissions to a database.
+
+## Deployment
+
+The application can be deployed to [Vercel](https://vercel.com/), which provides hosting optimized for Next.js applications.
+
+Connect the GitHub repository to Vercel to enable automatic deployments whenever changes are pushed to the production branch.
+
+## License
+
+This project was created for educational and portfolio purposes.
